@@ -1,0 +1,397 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>北海没有海，时间慢下来 — JIA YI 摄影日记</title>
+<style>
+    /* 引入高级字体 */
+    @import url('https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Fraunces:ital,opsz,wght@1,9..144,500;1,9..144,600&family=Nunito:wght@400;500;600;700&family=Playfair+Display:ital,wght@0,400;0,600;0,700;1,400&display=swap');
+
+    :root {
+        --paper: #0b0e14;    /* 暮色深蓝黑 */
+        --ink: #eef2f6;      /* 柔和亮白 */
+        --accent: #d99b66;   /* 黄昏琥珀暖金 */
+        --mono: 'DM Mono', monospace;
+        --sans: 'Nunito', sans-serif;
+        --serif: 'Fraunces', serif;
+        --serif-title: 'Playfair Display', 'Fraunces', serif;
+    }
+
+    body {
+        margin: 0;
+        background: var(--paper);
+        color: var(--ink);
+        font-family: var(--sans);
+        overflow-x: hidden;
+    }
+
+    /* 顶部导航 */
+    .topbar {
+        height: 60px;
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        padding: 0 5vw;
+        border-bottom: 1px solid rgba(255,255,255,0.08);
+        position: fixed; top: 0; left: 0; right: 0;
+        background: rgba(11, 14, 20, 0.82);
+        backdrop-filter: blur(12px);
+        z-index: 100;
+    }
+    .topbar a { text-decoration: none; color: var(--ink); font: 12px var(--mono); letter-spacing: 0.1em; transition: 0.3s; }
+    .topbar a:hover { color: var(--accent); }
+
+    /* 封面大图：第一张北海双联图 */
+    .hero {
+        min-height: 100vh;
+        background: url("/images/s638.jpg") center / cover no-repeat; /* 👈 对应第1张图：北海黄昏双联图 */
+        display: flex;
+        align-items: flex-end;
+        padding: 5vw 5vw 8vh;
+        box-sizing: border-box;
+        position: relative;
+    }
+    .hero::after {
+        content: ''; position: absolute; inset: 0;
+        background: linear-gradient(to top, rgba(11,14,20,1) 0%, rgba(11,14,20,0.18) 55%, rgba(11,14,20,0.35) 100%);
+    }
+    .hero-text { position: relative; z-index: 2; }
+    .hero-text h1 {
+        font-family: var(--serif-title);
+        font-size: clamp(40px, 8vw, 88px);
+        margin: 0;
+        line-height: 1.12;
+        color: #ffffff;
+        font-style: italic;
+        text-shadow: 0 4px 24px rgba(0,0,0,0.55);
+    }
+    .hero-text p {
+        font: 12px var(--mono);
+        letter-spacing: 0.12em;
+        color: rgba(255, 255, 255, 0.78);
+        margin-top: 20px;
+    }
+
+    /* 正文排版区 */
+    .content-wrap {
+        max-width: 820px;
+        margin: 0 auto;
+        padding: 10vh 5vw;
+    }
+    .content-wrap h2 {
+        font-family: 'Playfair Display', serif;
+        font-size: clamp(30px, 4.8vw, 52px);
+        font-weight: normal;
+        color: var(--accent);
+        margin-top: 20px;
+        line-height: 1.25;
+    }
+    .content-wrap p {
+        font-size: 18px;
+        line-height: 1.95;
+        color: #cbd5e1;
+        margin-bottom: 30px;
+        letter-spacing: 0.03em;
+    }
+    .content-wrap p.en {
+        font-family: var(--serif-title);
+        font-size: 16px;
+        font-style: italic;
+        color: #8292a6;
+        line-height: 1.75;
+        border-left: 3px solid var(--accent);
+        padding-left: 20px;
+        margin-bottom: 44px;
+    }
+
+    /* 全宽照片 */
+    .photo-full {
+        width: 80%;
+        margin: 60px auto;
+        border-radius: 4px;
+        overflow: hidden;
+        box-shadow: 0 20px 50px rgba(0,0,0,0.55);
+    }
+    .photo-full img { width: 100%; height: auto; display: block; }
+
+    /* 错落双图排版 */
+    .photo-offset {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 24px;
+        align-items: start;
+        margin: 60px 0;
+    }
+    .photo-offset img {
+        width: 100%;
+        height: auto;
+        border-radius: 4px;
+        box-shadow: 0 15px 40px rgba(0,0,0,0.55);
+    }
+    .photo-offset img:nth-child(2) {
+        margin-top: 45%;
+    }
+
+    /* 底部 */
+    .footer {
+        text-align: center;
+        padding: 80px 0;
+        border-top: 1px solid rgba(255,255,255,0.08);
+    }
+    .btn-back {
+        display: inline-block;
+        padding: 12px 30px;
+        background: #ffffff;
+        color: var(--paper);
+        text-decoration: none;
+        font-family: var(--mono);
+        font-size: 12px;
+        font-weight: bold;
+        border-radius: 30px;
+        transition: 0.3s;
+    }
+    .btn-back:hover { background: var(--accent); color: #0b0e14; }
+
+    /* 滚动渐显动画 */
+    .fade-in { opacity: 0; transform: translateY(30px); transition: opacity 0.85s ease, transform 0.85s ease; }
+    .fade-in.active { opacity: 1; transform: translateY(0); }
+
+    @media (max-width: 650px) {
+        .photo-offset { grid-template-columns: 1fr; }
+        .photo-offset img:nth-child(2) { margin-top: 20px; }
+    }
+</style>
+</head>
+<body>
+
+    <div class="topbar">
+        <a href=" ">← BACK TO GALLERY</a >
+        <div style="font-weight: bold; font-family: var(--mono);">STORY / 04</div>
+    </div>
+
+    <!-- 封面图 -->
+    <header class="hero">
+        <div class="hero-text">
+            <h1>北海没有海</h1>
+            <p>拍摄于 2026.4.25 / 北京 · 北海公园</p >
+        </div>
+    </header>
+
+    <!-- 故事正文 -->
+    <main class="content-wrap">
+        <h2 class="fade-in">“原来北海公园没有海，时间在这里慢了下来。”</h2>
+        <p class="fade-in">
+            在北京的最后一天，我来到北海公园。原来这里没有真正意义上的海，只有一汪被柳枝和白塔温柔托住的湖。坐在廊亭的阴影里，看远处的白塔从黄昏一直站到暮色四合，这些天一路奔跑的心，终于在此刻彻底安静了下来。
+        </p >
+        <p class="en fade-in">
+            On my last day in Beijing, I came to Beihai Park. It turns out there is no sea here—only a quiet lake cradled by willow branches and the distant White Dagoba. Sitting in the shade of the pavilion, watching the pagoda stand from dusk into twilight, my racing heart finally found stillness.
+        </p >
+
+        <!-- 全宽大图：第一张 北海双联图 -->
+        <div class="photo-full fade-in">
+            <img src="/images/s601.jpg" alt="北海公园黄昏远眺白塔"> <!-- 👈 第1张图：双联图 -->
+        </div>
+        <div class="photo-full fade-in">
+            <img src="/images/s602.jpg" alt="北海公园黄昏远眺白塔"> <!-- 👈 第1张图：双联图 -->
+        </div>
+
+        <h2 class="fade-in">过夜火车·Aps</h2>
+        <p class="fade-in">
+            这是我自 2013 年以来第一次来北京。4 月 20 日凌晨的过夜火车上，车厢摇晃，耳机里仿佛还回荡着《北京北京》。为了 APS，我一路复习，心里其实很没底。我是个爱旅游的人，但这次只能先把看风景的心愿压抑住，告诉自己：先干正事，一定要过。
+        </p >
+        <p class="en fade-in">
+            It was my first trip to Beijing since 2013. On the overnight train in the early hours of April 20, with the carriage swaying and the song "Beijing, Beijing" echoing in my mind, I reviewed for my APS exam. Anxious yet determined, I held back my urge to wander and told myself: focus on what matters first—this feels like a turning point for my future.
+        </p >
+        <!-- 双图错落：柳树白塔 + 廊亭石栏 -->
+        <div class="photo-offset fade-in">
+            <img src="/images/s603.jpg" alt="柳枝下的白塔暮色"> <!-- 👈 第2张图：柳枝与白塔 -->
+            <img src="/images/s609.jpg" alt="廊亭与汉白玉栏杆"> <!-- 👈 第3张图：廊亭石栏杆 -->
+        </div>
+        <h2 class="fade-in">亮马桥的风与使馆里的温柔</h2>
+        <p class="fade-in">
+            但命运真的眷顾了认真准备的人。一切顺利，APS 通过啦！在德国驻华使馆，我遇到了一位极其温柔的女考官，我们聊得特别投缘，她似乎看出了我对专业的热情，甚至忘了时间。走出亮马桥，看着这座国际化大都市里不同肤色的人真心热爱着中国文化，心里涌起一种由衷的自豪。
+        </p >
+        <p class="en fade-in">
+            Yet hard work was truly rewarded. Everything went smoothly—APS passed! At the German Embassy, I met a remarkably gentle female examiner. We talked so warmly that she seemed to see my passion for the major and even lost track of time. Walking around Liangmaqiao, seeing people from all over the world genuinely love Chinese culture, I felt a deep sense of pride.
+        </p >
+
+        <!-- 全宽大图：戴渔夫帽的女孩看海/白塔 -->
+        <div class="photo-offset fade-in">
+            <img src="/images/s610.jpg" alt="柳枝下的白塔暮色"> <!-- 👈 第2张图：柳枝与白塔 -->
+            <img src="/images/s627.jpg" alt="廊亭与汉白玉栏杆"> <!-- 👈 第3张图：廊亭石栏杆 -->
+        </div>
+
+        <h2 class="fade-in">胡同·北京的烟火气</h2>
+        <div class="photo-offset fade-in">
+            <img src="/images/s611.jpg" alt="柳枝下的白塔暮色"> <!-- 👈 第2张图：柳枝与白塔 -->
+            <img src="/images/s612.jpg" alt="廊亭与汉白玉栏杆"> <!-- 👈 第3张图：廊亭石栏杆 -->
+        </div>
+        <p class="fade-in">
+            这一程遇到的北京人，非常热情礼貌。老浒记的阿姨热情得不得了，炸酱面好吃又不贵。
+        </p >
+        <p class="en fade-in">
+            The people of Beijing were overwhelmingly warm and polite. At Lao Huji, the aunties were so welcoming and the noodles were delicious yet affordable.
+        </p >
+        <div class="photo-offset fade-in">
+            <img src="/images/s606.jpg" alt="柳枝下的白塔暮色"> <!-- 👈 第2张图：柳枝与白塔 -->
+            <img src="/images/s607.jpg" alt="廊亭与汉白玉栏杆"> <!-- 👈 第3张图：廊亭石栏杆 -->
+        </div>
+        <p class="fade-in">
+            在北京的胡同里漫步，时间仿佛一条缓慢流淌的河。街边随处可见的古玩摊与旧物店，铜器，瓷器，老木盒和彩色布老虎，诉说着北京城独有的时代印记。
+        </p >
+        <p class="en fade-in">
+            Walking through the hutongs of Beijing, time feels like a slow-flowing river. Antique stalls and old shops line the streets—bronzeware, porcelain, old wooden boxes, and colorful cloth tigers quietly tell the story of Beijing’s unique historical imprint.
+        </p >
+        <!-- ================= 景山公园 ================= -->
+<h2 class="fade-in">
+    在北京城的中心点，俯瞰金瓦与白塔</h2>
+    <div class="photo-full fade-in">
+    <img src="/images/s617.jpg" alt="景山红墙、石狮与亭影">
+</div>
+
+<p class="fade-in">
+    去景山那天风很轻。沿着台阶登上中轴线制高点，雾霭里的故宫金瓦层层铺开，远处的白塔与绿树隐约相望。
+</p>
+<p class="en fade-in">
+    The wind was gentle at Jingshan Park. Climbing to the highest point along the central axis, I watched the golden roofs of the Forbidden City unfold in the haze, with the distant White Dagoba facing the green trees quietly.
+</p >
+
+<div class="photo-offset fade-in">
+    <img src="/images/s614.jpg" alt="景山远眺故宫与白塔">
+    <img src="/images/s616.jpg" alt="北京城中心点">
+</div>
+<p class="fade-in">
+低头，脚下正是那块“北京城中心点”的铜牌，双脚刚好踩在古都的中轴线上。在景山我还买下了两个很精致的镯子，像一份小小信物，提醒我那些焦虑失眠的夜晚，终究会变成脚下踏实的路。
+</p >
+<p class="en fade-in">
+    Beneath my shoes lay the plaque reading "The Central Point of Beijing City." I also bought two delicate bracelets there—a small keepsake reminding me that anxious, sleepless nights eventually turn into solid ground beneath my feet.
+</p>
+
+
+<!-- ================= 颐和园 ================= -->
+<h2 class="fade-in">颐和园：昆明湖的涟漪，与柳影里的慢时光</h2>
+<div class="photo-full fade-in">
+    <img src="/images/s618.jpg" alt="景山红墙、石狮与亭影">
+</div>
+<p class="fade-in">
+    如果说景山是俯瞰历史，颐和园就是走入宁静。昆明湖宽阔而温柔，万寿山与佛香阁在淡灰天光里舒展，垂柳顺着风轻拂水面。
+</p>
+<p class="en fade-in">
+    If Jingshan is about overlooking history, the Summer Palace is about stepping into serenity. Kunming Lake lies vast and gentle, while Longevity Hill and the Tower of Buddhist Incense stretch beneath pale skies.
+</p >
+<div class="photo-offset fade-in">
+    <img src="/images/s623.jpg" alt="湖面涟漪里的水鸟">
+    <img src="/images/s621.jpg" alt="湖边闭眼吹风的瞬间">
+</div>
+<p class="fade-in">
+坐上湖边的画舫游船，阳光透过木窗落在肩头，一只水鸟在青绿色的湖心划出圆润涟漪.
+</p>
+<p class="en fade-in">
+Aboard the lakeside painted boat, sunlight fell across my shoulders through the wooden window. A single waterbird traced soft, round ripples across the turquoise heart of the lake.
+</p>
+<div class="photo-full fade-in">
+    <img src="/images/s619.jpg" alt="颐和园昆明湖与佛香阁">
+</div>
+<p class="fade-in">
+靠在石栏旁闭眼吹风，时间不再催促任何人赶路。
+</p>
+<p class="en fade-in">
+leaning against the stone balustrade with my eyes closed in the breeze, time no longer hurried anyone onward.
+</p>
+<div class="photo-offset fade-in">
+    <img src="/images/s620.jpg" alt="颐和园画舫游船内景">
+    <img src="/images/s622.jpg" alt="游船上的阳光自拍">
+</div>
+
+
+<!-- ================= 祈年殿 ================= -->
+<h2 class="fade-in">祈年殿：蓝瓦圆顶下，把心愿交给天空</h2>
+<div class="photo-full fade-in">
+    <img src="/images/s624.jpg" alt="祈年殿蓝瓦圆顶">
+</div>
+<p class="fade-in">
+    祈年殿立在中轴线南端，三重蓝瓦圆顶层层向上，像把整片天空收拢在檐角之间。
+</p>
+<p class="en fade-in">
+The Hall of Prayer for Good Harvests rises layer by layer with its triple blue-tiled circular roofs, gathering the sky beneath the eaves.
+</p>
+<div class="photo-offset fade-in">
+            <img src="/images/s625.jpg" alt="老北京炸酱面与点心"> <!-- 👈 第9张图：美食 -->
+            <img src="/images/s626.jpg" alt="胡同文创与布老虎"> <!-- 👈 第10张图：小店拼图 -->
+        </div>
+<p class="fade-in">
+    站在殿前仰望，圆形的建筑与方正的庭院呼应着“天圆地方”的古老秩序，让人不由自主安静下来。
+
+<p class="en fade-in">
+     Standing before the hall and looking up, the circular building and the square courtyard echo the ancient order of “round heaven and square earth,” making one quiet down involuntarily.
+</p>
+<div class="photo-offset fade-in">
+            <img src="/images/s627.jpg" alt="老北京炸酱面与点心"> <!-- 👈 第9张图：美食 -->
+            <img src="/images/s629.jpg" alt="胡同文创与布老虎"> <!-- 👈 第10张图：小店拼图 -->
+        </div>
+<p class="fade-in">
+    此刻站在蓝瓦下才明白：所谓祈愿，是在走过夜车、复习、忐忑与释然之后，依然愿意相信自己值得一个更好的未来。
+</p >
+<p class="en fade-in">
+     Standing here after coming to Beijing alone for my future—after the overnight train, revision, nerves, and relief—I realized that making a wish means still believing, quietly and firmly, that a brighter future lies ahead.
+</p >
+<div class="photo-full fade-in">
+    <img src="/images/s630.jpg" alt="祈年殿蓝瓦圆顶">
+</div>
+
+        <h2 class="fade-in">798 的艺术气息与慢下来的瞬间</h2>
+        <div class="photo-full fade-in">
+            <img src="/images/s637.jpg" alt="在老浒记吃面"> <!-- 👈 第8张图：吃面自拍 -->
+        </div>
+         <div class="photo-offset fade-in">
+            <img src="/images/s634.jpg" alt="老北京炸酱面与点心"> <!-- 👈 第9张图：美食 -->
+            <img src="/images/s636.jpg" alt="胡同文创与布老虎"> <!-- 👈 第10张图：小店拼图 -->
+        </div>
+
+        <p class="fade-in">
+            我太喜欢 798 了，在那里淘到了好看的帽子、包包和配饰，浓厚的艺术气息让人挪不开眼。
+        </p >
+        <p class="en fade-in">
+            I fell deeply in love with 798, finding lovely hats, bags, and accessories amid its rich artistic atmosphere.
+        </p >
+        <div class="photo-offset fade-in">
+            <img src="/images/s631.jpg" alt="老北京炸酱面与点心"> <!-- 👈 第9张图：美食 -->
+            <img src="/images/s633.jpg" alt="胡同文创与布老虎"> <!-- 👈 第10张图：小店拼图 -->
+        </div>
+
+        <h2 class="fade-in">从黄昏到傍晚，白塔一直都在</h2>
+        <div class="photo-full fade-in">
+        <img src="/images/Peking.jpg" alt="祈年殿蓝瓦圆顶">
+        </div>
+        <p class="fade-in">
+            回看北海公园的照片，栏杆外的湖面由浅蓝沉入深靛，白塔在灰蓝色的暮霭里静默无声。这次北京之行，真的像是一场决定未来的仪式——它让我知道，只要一步一步往前走，紧张的夜车会驶向好消息，陌生的城市也会亮起温柔的灯。原来北海没有海，但这里装着我对未来全部的勇气。
+        </p >
+        <p class="en fade-in">
+            Looking back at the photos from Beihai Park, the lake outside the balustrade deepens from pale blue into indigo, while the White Dagoba stands silently in the twilight mist. This journey to Beijing felt like a rite of passage—proving that as long as we keep walking forward, the anxious overnight train will reach good news, and an unfamiliar city will light up with gentle warmth. There may be no sea in Beihai, yet it holds all my courage for the future.
+        </p >
+    </main>
+
+    <footer class="footer">
+        <a href="main.html" class="btn-back">RETURN TO GALLERY</a >
+    </footer>
+
+    <script>
+        // 滚动显现动画
+        const fadeElements = document.querySelectorAll('.fade-in');
+        const fadeObserver = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('active');
+                    fadeObserver.unobserve(entry.target);
+                }
+            });
+        }, {
+            threshold: 0.15
+        });
+        fadeElements.forEach(item => {
+            fadeObserver.observe(item);
+        });
+    </script>
+</body>
+</html>

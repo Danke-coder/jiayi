@@ -1,0 +1,302 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>22:00的赛里木湖 — JIA YI 摄影日记</title>
+<style>
+    /* 引入高级字体 */
+    @import url('https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Fraunces:ital,opsz,wght@1,9..144,500;1,9..144,600&family=Nunito:wght@400;500;600;700&family=Playfair+Display:ital,wght@0,400;0,600;0,700;1,400&display=swap');
+
+    :root {
+        --paper: #0a0a0a; /* 整体改为深色，契合夜色 */
+        --ink: #f0f0f0;   /* 文字改为亮色 */
+        --accent: #4a7c9d; /* 赛里木湖的冷蓝色 */
+        --mono: 'DM Mono', monospace;
+        --sans: 'Nunito', sans-serif;
+        --serif: 'Fraunces', serif;
+        --serif-title: 'Playfair Display', 'Fraunces', serif;
+    }
+
+    body {
+        margin: 0;
+        background: var(--paper);
+        color: var(--ink);
+        font-family: var(--sans);
+        overflow-x: hidden;
+    }
+
+    /* 顶部导航 */
+    .topbar {
+        height: 60px;
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        padding: 0 5vw;
+        border-bottom: 1px solid rgba(255,255,255,0.1);
+        position: fixed; top: 0; left: 0; right: 0;
+        background: rgba(10, 10, 10, 0.8);
+        backdrop-filter: blur(10px);
+        z-index: 100;
+    }
+    .topbar a { text-decoration: none; color: var(--ink); font: 12px var(--mono); letter-spacing: 0.1em; transition: 0.3s; }
+    .topbar a:hover { color: var(--accent); }
+
+    /* 封面大图 (用第一张：阴云下的车) */
+    .hero {
+        min-height: 100vh;
+        background: url("/images/s306.jpg") center / cover no-repeat; /* 👈 换成图1的文件名 */
+        display: flex;
+        align-items: flex-end;
+        padding: 5vw 5vw 8vh;
+        box-sizing: border-box;
+        position: relative;
+    }
+    .hero::after {
+        content: ''; position: absolute; inset: 0;
+        background: linear-gradient(to top, rgba(10,10,10,1), rgba(10,10,10,0.2));
+    }
+    .hero-text { position: relative; z-index: 2; }
+    .hero-text h1 {
+        font-family: var(--serif-title);
+        font-size: clamp(40px, 8vw, 90px);
+        margin: 0;
+        line-height: 1.1;
+        color: #ffffff;
+        font-style: italic;
+    }
+    .hero-text p {
+        font: 12px var(--mono);
+        letter-spacing: 0.12em;
+        color: rgba(255, 255, 255, 0.7);
+        margin-top: 20px;
+    }
+
+    /* 正文排版区 */
+    .content-wrap {
+        max-width: 800px;
+        margin: 0 auto;
+        padding: 10vh 5vw;
+    }
+    .content-wrap h2 {
+        font-family: 'Playfair Display', serif;
+        font-size: clamp(32px, 5vw, 55px);
+        font-weight: normal;
+        color: var(--accent);
+        margin-top: 0;
+        line-height: 1.2;
+    }
+    .content-wrap p {
+        font-size: 18px;
+        line-height: 1.9;
+        color: #cccccc; /* 柔和的浅灰色 */
+        margin-bottom: 30px;
+        letter-spacing: 0.03em;
+    }
+    .content-wrap p.en {
+        font-family: var(--serif-title);
+        font-size: 16px;
+        font-style: italic;
+        color: #888;
+        line-height: 1.7;
+        border-left: 3px solid var(--accent);
+        padding-left: 20px;
+        margin-bottom: 40px;
+    }
+
+    /* 照片排版 */
+    .photo-full {
+        width: 100%;
+        margin: 60px 0;
+        border-radius: 4px;
+        overflow: hidden;
+        box-shadow: 0 20px 50px rgba(0,0,0,0.5);
+    }
+    .photo-full img { width: 100%; height: auto; display: block; }
+
+    /* 错落排版：左图与右下移图 */
+    .photo-offset1{
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 24px;
+        align-items: start;
+        margin: 60px 0;
+    }
+    .photo-offset1 img {
+        width: 100%;
+        height: auto;
+        border-radius: 4px;
+        box-shadow: 0 15px 40px rgba(0,0,0,0.5);
+    }
+    .photo-offset1 img:nth-child(2) {
+        margin-top: 50%; /* 右侧图片向下错位 */
+    }
+
+    .photo-offset {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 24px;
+        align-items: start;
+        margin: 60px 0;
+    }
+    .photo-offset img {
+        width: 100%;
+        height: auto;
+        border-radius: 4px;
+        box-shadow: 0 15px 40px rgba(0,0,0,0.5);
+    }
+    .photo-offset img:nth-child(2) {
+        margin-top: 50%; /* 右侧图片向下错位 */
+    }
+    .photo-offset2{
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 24px;
+        align-items: start;
+        margin: 60px 0;
+    }
+    .photo-offset2 img {
+        width: 100%;
+        height: auto;
+        border-radius: 4px;
+        box-shadow: 0 15px 40px rgba(0,0,0,0.5);
+    }
+    .photo-offset2 img:nth-child(2) {
+        margin-top: 10%; /* 右侧图片向下错位 */
+    }
+
+    /* 底部 */
+    .footer {
+        text-align: center;
+        padding: 80px 0;
+        border-top: 1px solid rgba(255,255,255,0.1);
+    }
+    .btn-back {
+        display: inline-block;
+        padding: 12px 30px;
+        background: #ffffff;
+        color: var(--paper);
+        text-decoration: none;
+        font-family: var(--mono);
+        font-size: 12px;
+        font-weight: bold;
+        border-radius: 30px;
+        transition: 0.3s;
+    }
+    .btn-back:hover { background: var(--accent); color: #fff; }
+
+    /* 滚动显现动画 */
+    .fade-in { opacity: 0; transform: translateY(30px); transition: opacity 0.8s ease, transform 0.8s ease; }
+    .fade-in.active { opacity: 1; transform: translateY(0); }
+
+    @media (max-width: 650px) {
+        .photo-offset { grid-template-columns: 1fr; }
+        .photo-offset img:nth-child(2) { margin-top: 20px; }
+    }
+</style>
+</head>
+<body>
+
+    <div class="topbar">
+        <a href=" ">← BACK TO GALLERY</a >
+        <div style="font-weight: bold; font-family: var(--mono);">STORY / 05</div>
+    </div>
+
+    <!-- 封面图 -->
+    <header class="hero">
+        <div class="hero-text">
+            <h1>22:00 赛里木湖</h1>
+            <p>拍摄于 2026.8.5 / 新疆 · 雨夜</p >
+        </div>
+    </header>
+
+    <!-- 故事正文区 -->
+    <main class="content-wrap">
+        <h2 class="fade-in">“那天，雨很大。于是一天不再漫长。”</h2>
+        <div class="photo-full fade-in">
+            <img src="/images/s300.jpg" alt="穿着橙色冲锋衣的女孩"> <!-- 👈 换成图6的名字 -->
+        </div>
+         <p class="fade-in">
+            去往赛里木湖的那天，雨下得很大，一路走走停停，耽搁了不少时间。
+        </p >
+        <p class="en fade-in">
+            The rain was heavy that day, stretching the hours into a quiet eternity.
+        </p >
+        <div class="photo-full fade-in">
+            <img src="/images/s308.jpg" alt="穿着橙色冲锋衣的女孩"> <!-- 👈 换成图6的名字 -->
+        </div>
+        <p class="fade-in">
+           车窗外是绵延的阴云，抵达赛里木湖时，已经是晚上十点了。原本以为会错过绝美的日落，却意外闯进了一场冷冽的雨夜。
+        </p >
+        <p class="en fade-in">
+            After a journey of unexpected delays and family friction, we finally reached Sayram Lake at 10 PM, stepping straight into a freezing, rainy night.
+        </p >
+        <div class="photo-offset1 fade-in">
+            <img src="/images/s310.jpg" alt="山坡上的牛群"> <!-- 👈 换成图2的名字 -->
+            <img src="/images/s311.jpg" alt="湖边的人影"> <!-- 👈 换成图4的名字 -->
+        </div>
+         <h2 class="fade-in">天色渐暗·抵达</h2>
+        <!-- 全宽大图：穿橙色冲锋衣的女孩 -->
+        <div class="photo-full fade-in">
+            <img src="/images/309.jpg" alt="穿着橙色冲锋衣的女孩"> <!-- 👈 换成图6的名字 -->
+        </div>
+
+        <p class="fade-in">
+            那天，赛里木湖真的很冷。父母在景区给我和妹妹买了御寒的衣物，那件亮橙色的冲锋衣成了冷色调画面里唯一的暖光。天色渐渐暗了下来，我们裹紧衣服，驱车前往住处。
+        </p >
+        <p class="en fade-in">
+            It was freezing. My parents bought warm clothes for my sister and me—that bright orange jacket became the only warm light in a scene painted in cold tones. As darkness fell, we bundled up and drove towards our accommodation.
+        </p >
+
+        <!-- 两图并排错落：牛群与湖边的人 -->
+        <div class="photo-offset fade-in">
+            <img src="/images/s304.jpg" alt="山坡上的牛群"> <!-- 👈 换成图2的名字 -->
+            <img src="/images/s306.jpg" alt="湖边的人影"> <!-- 👈 换成图4的名字 -->
+        </div>
+        <p class="fade-in">
+            途中，车灯扫过山坡，我们竟遇到了成群的山牛与山羊。在这个雨夜里，天色渐渐暗了下来，阵阵风吹过草原，空气中夹杂着潮湿的青草与泥土的味道。那一刻，所有的疲惫都不翼而飞，我举起相机记录下了这一幕。
+        </p >
+        <p class="en fade-in">
+            On the way to our lodging, the headlights swept across the hillside, revealing herds of cattle and goats standing quietly in the twilight, letting the wind sweep over the grasslands. In that moment, exhaustion vanished. Filled with wonder, I raised my camera and captured this scene.
+        </p >
+        <h2 class="fade-in">初见·记忆中的那抹蓝</h2>
+        <!-- 全宽大图：风车与远山 -->
+        <div class="photo-full fade-in">
+            <img src="/images/s303.jpg" alt="阴云下的风车与赛里木湖"> <!-- 👈 换成图5的名字 -->
+        </div>
+
+        <p class="fade-in">
+            清晨，我从蒙古包出来，我被眼前的景色震撼到失语。借着清晨的光亮，我终于亲眼看到了赛里木湖。一望无际的蓝快要与天空融为一体，呈现出海天一色之景。我站在山坡上，静静欣赏着，从日出到天明。
+        </p >
+        <p class="en fade-in">
+            Looking back at these photos now, Sayram Lake is no longer the bright blue of a postcard, but a deep grayish-blue, carrying the dampness of the rain and the warmth of a family huddled in a car. The meaning of travel is perhaps just distilling these unexpected bumps into memories worth savoring for a lifetime.
+        </p >
+        <div class="photo-offset2 fade-in">
+            <img src="/images/s301.jpg" alt="山坡上的牛群"> <!-- 👈 换成图2的名字 -->
+            <img src="/images/s302.jpg" alt="湖边的人影"> <!-- 👈 换成图4的名字 -->
+        </div>
+    </main>
+
+    <footer class="footer">
+        <a href="main.html" class="btn-back">RETURN TO GALLERY</a >
+    </footer>
+
+    <script>
+        // 滚动显现动画
+        const fadeElements = document.querySelectorAll('.fade-in');
+        const fadeObserver = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('active');
+                    fadeObserver.unobserve(entry.target);
+                }
+            });
+        }, {
+            threshold: 0.15
+        });
+        fadeElements.forEach(item => {
+            fadeObserver.observe(item);
+        });
+    </script>
+</body>
+</html>

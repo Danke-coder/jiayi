@@ -1,0 +1,290 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>马六甲纪事 — JIA YI 摄影日记</title>
+<style>
+    /* 引入高级字体 */
+    @import url('https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Fraunces:ital,opsz,wght@1,9..144,500;1,9..144,600&family=Nunito:wght@400;500;600;700&family=Playfair+Display:ital,wght@0,400;0,600;0,700;1,400&display=swap');
+
+    :root {
+        --paper: #0a0a0a; /* 深色背景，凸显历史的厚重感 */
+        --ink: #f0f0f0;   /* 亮色文字 */
+        --accent: #c84b31; /* 复古砖红色，呼应荷兰红屋 */
+        --mono: 'DM Mono', monospace;
+        --sans: 'Nunito', sans-serif;
+        --serif: 'Fraunces', serif;
+        --serif-title: 'Playfair Display', 'Fraunces', serif;
+    }
+
+    body {
+        margin: 0;
+        background: var(--paper);
+        color: var(--ink);
+        font-family: var(--sans);
+        overflow-x: hidden;
+    }
+
+    /* 顶部导航 */
+    .topbar {
+        height: 60px;
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        padding: 0 5vw;
+        border-bottom: 1px solid rgba(255,255,255,0.1);
+        position: fixed; top: 0; left: 0; right: 0;
+        background: rgba(10, 10, 10, 0.8);
+        backdrop-filter: blur(10px);
+        z-index: 100;
+    }
+    .topbar a { text-decoration: none; color: var(--ink); font: 12px var(--mono); letter-spacing: 0.1em; transition: 0.3s; }
+    .topbar a:hover { color: var(--accent); }
+
+    /* 封面大图 (用第一张：荷兰红屋) */
+    .hero {
+        min-height: 100vh;
+        background: url("/images/Melaka.jpg") center / cover no-repeat; /* 👈 换成图1的文件名 */
+        display: flex;
+        align-items: flex-end;
+        padding: 5vw 5vw 8vh;
+        box-sizing: border-box;
+        position: relative;
+    }
+    .hero::after {
+        content: ''; position: absolute; inset: 0;
+        background: linear-gradient(to top, rgba(10,10,10,1), rgba(10,10,10,0.1));
+    }
+    .hero-text { position: relative; z-index: 2; }
+    .hero-text h1 {
+        font-family: var(--serif-title);
+        font-size: clamp(40px, 8vw, 90px);
+        margin-top: 15px;
+        line-height: 1.1;
+        color: #ffffff;
+        font-style: italic;
+        text-shadow: 0 4px 20px rgba(0,0,0,0.6);
+    }
+    .hero-text p {
+        font: 12px var(--mono);
+        letter-spacing: 0.12em;
+        color: rgba(255, 255, 255, 0.8);
+        margin-top: 20px;
+    }
+
+    /* 正文排版区 */
+    .content-wrap {
+        max-width: 800px;
+        margin: 0 auto;
+        padding: 10vh 5vw;
+    }
+    .content-wrap h2 {
+        font-family: 'Playfair Display', serif;
+        font-size: clamp(32px, 5vw, 55px);
+        font-weight: normal;
+        color: var(--accent);
+        margin-top: 0;
+        line-height: 1.2;
+    }
+    .content-wrap p {
+        font-size: 18px;
+        line-height: 1.9;
+        color: #cccccc;
+        margin-bottom: 30px;
+        letter-spacing: 0.03em;
+    }
+    .content-wrap p.en {
+        font-family: var(--serif-title);
+        font-size: 16px;
+        font-style: italic;
+        color: #888;
+        line-height: 1.7;
+        border-left: 3px solid var(--accent);
+        padding-left: 20px;
+        margin-bottom: 40px;
+    }
+
+    /* 照片排版 */
+    .photo-full {
+        width: 100%;
+        margin: 60px 0;
+        border-radius: 4px;
+        overflow: hidden;
+        box-shadow: 0 20px 50px rgba(0,0,0,0.5);
+    }
+    .photo-full img { width: 100%; height: auto; display: block; }
+
+    /* 错落排版：左图与右下移图 */
+    .photo-offset {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 24px;
+        align-items: start;
+        margin: 60px 0;
+    }
+    .photo-offset img {
+        width: 100%;
+        height: auto;
+        border-radius: 4px;
+        box-shadow: 0 15px 40px rgba(0,0,0,0.5);
+    }
+    .photo-offset img:nth-child(2) {
+        margin-top: 20%; /* 右侧图片向下错位 */
+    }
+    .photo-offset1 {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 24px;
+        align-items: start;
+        margin: 60px 0;
+    }
+    .photo-offset1 img {
+        width: 100%;
+        height: auto;
+        border-radius: 4px;
+        box-shadow: 0 15px 40px rgba(0,0,0,0.5);
+    }
+    .photo-offset1 img:nth-child(2) {
+        margin-top: 50%; /* 右侧图片向下错位 */
+    }
+     .photo-offset2 {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 24px;
+        align-items: start;
+        margin: 60px 0;
+    }
+    .photo-offset2 img {
+        width: 100%;
+        height: auto;
+        border-radius: 4px;
+        box-shadow: 0 15px 40px rgba(0,0,0,0.5);
+    }
+    .photo-offset2 img:nth-child(2) {
+        margin-top: 10%; /* 右侧图片向下错位 */
+    }
+
+    /* 底部 */
+    .footer {
+        text-align: center;
+        padding: 80px 0;
+        border-top: 1px solid rgba(255,255,255,0.1);
+    }
+    .btn-back {
+        display: inline-block;
+        padding: 12px 30px;
+        background: #ffffff;
+        color: var(--paper);
+        text-decoration: none;
+        font-family: var(--mono);
+        font-size: 12px;
+        font-weight: bold;
+        border-radius: 30px;
+        transition: 0.3s;
+    }
+    .btn-back:hover { background: var(--accent); color: #fff; }
+
+    /* 滚动显现动画 */
+    .fade-in { opacity: 0; transform: translateY(30px); transition: opacity 0.8s ease, transform 0.8s ease; }
+    .fade-in.active { opacity: 1; transform: translateY(0); }
+
+    @media (max-width: 650px) {
+        .photo-offset { grid-template-columns: 1fr; }
+        .photo-offset img:nth-child(2) { margin-top: 20px; }
+    }
+</style>
+</head>
+<body>
+
+    <div class="topbar">
+        <a href=" ">← BACK TO GALLERY</a >
+        <div style="font-weight: bold; font-family: var(--mono);">STORY / 02</div>
+    </div>
+
+    <!-- 封面图 -->
+    <header class="hero">
+        <div class="hero-text">
+            <h1>马六甲纪事</h1>
+            <p>拍摄于 2025.2.13 / 马来西亚 · 世界上最繁忙的海峡</p >
+        </div>
+    </header>
+
+    <!-- 故事正文区 -->
+    <main class="content-wrap">
+        <h2 class="fade-in">“在海风中，时间变成了斑驳的“砖红色”。”</h2>
+         <div class="photo-offset1 fade-in">
+            <img src="/images/s401.jpg" alt="红屋前的留念"> <!-- 👈 换成图8的文件名 -->
+            <img src="/images/s403.jpg" alt="圣保罗教堂旁的白色高塔"> <!-- 👈 换成图4的文件名 -->
+        </div>
+        <p class="fade-in">
+            荷兰红屋的广场上，喷泉的水波泛起阵阵斑驳的光。几百年前，这里曾是世界上最繁忙的香料贸易港口，各国的商船在海上交汇。如今，海浪声依旧，这些红色的建筑见证了那段“海上霸主”的岁月。
+        </p >
+        <p class="en fade-in">
+            Standing before the Stadthuys, the fountain's spray reflects the blinding sun. Centuries ago, this was the busiest spice trading port in the world. Today, the sound of the waves remains, and the era of maritime dominance has settled into these intense red walls.
+        </p >
+
+        <!-- 全宽大图：马六甲河与彩色房子 -->
+          <h2 class="fade-in">南洋旧梦与斑斓河畔</h2>
+        <p class="fade-in">
+            沿着马六甲河漫步，两岸的房子像打翻了的调色盘，明黄、天蓝、砖红交错。这是南洋独有的色彩美学，混合着葡萄牙、荷兰、英国殖民的遗风，以及早期华人下南洋的烟火气。每一扇百叶窗后，都藏着一段跨越重洋的迁徙故事。
+        </p >
+         <p class="en fade-in">
+            Walking along the Malacca River, the houses on both banks are like a spilled palette—bright yellow, sky blue, and brick red interwoven. This is the unique color aesthetic of the Nanyang, blending Portuguese, Dutch, and British colonial legacies with the vibrant life of early Chinese immigrants.
+        </p >
+        <div class="photo-full fade-in">
+            <img src="/images/s405.jpg" alt="马六甲河畔色彩斑斓的房子"> <!-- 👈 换成图2的文件名 -->
+        </div>
+         <h2 class="fade-in">残垣断壁里的岁月回声</h2>
+        <p class="fade-in">
+            顺着阶梯爬上圣保罗山，白色的教堂遗址带着被风雨剥落的沧桑感。坐在粗糙的砖墙窗台上向外望去，几百年的光阴仿佛在这里停滞。没有玻璃，没有屋顶，只有热带的风穿堂而过。那些残缺的美，令我动容。
+        </p >
+        <p class="en fade-in">
+            Climbing the steps to St. Paul's Hill, the white church ruins bear the沧桑 of being stripped by wind and rain. Sitting on the rough brick window sill looking out, centuries seem to stand still here. No glass, no roof, just the tropical wind blowing through. This imperfect beauty is more moving than intact architecture.
+        </p >
+        <!-- 两图并排错落：红屋前的敬礼 + 白塔仰视 -->
+        <div class="photo-offset fade-in">
+            <img src="/images/s408.jpg" alt="红屋前的留念"> <!-- 👈 换成图8的文件名 -->
+            <img src="/images/s404.jpg" alt="圣保罗教堂旁的白色高塔"> <!-- 👈 换成图4的文件名 -->
+        </div>
+        <h2 class="fade-in">海峡的尽头是繁华，也是平静</h2>
+         <div class="photo-full fade-in">
+            <img src="/images/Melaka.jpg" alt="马六甲河畔色彩斑斓的房子"> <!-- 👈 换成图2的文件名 -->
+        </div>
+        <p class="fade-in">
+            站在观景台上，我眺望远处的马六甲海峡。心想，我终于亲眼见到了这条连接东西方文明的蔚蓝海道。第一次认识它是在地理课本上，“世界上最繁忙的海峡”，那时它可真够耀眼的。然而亲眼见到他时，它却以一种波澜不惊的姿态呈现在我眼前。许是岁月沉淀下来的平静，人群散去，只留下这一刻的微风。
+        </p >
+        <p class="en fade-in">
+            Standing on the observation deck, looking out at the Strait of Malacca. The white tower reaches into the clouds, red-roofed houses stretch out, and further still lies the blue waterway connecting Eastern and Western civilizations. The busiest strait in the world appears remarkably serene through my lens. The wheels of history rumble past, leaving only this gentle breeze.
+        </p >
+
+        <!-- 全宽大图：城市全景与海峡 -->
+         <div class="photo-offset2 fade-in">
+            <img src="/images/s406.jpg" alt="红屋前的留念"> <!-- 👈 换成图8的文件名 -->
+            <img src="/images/s400.jpg" alt="圣保罗教堂旁的白色高塔"> <!-- 👈 换成图4的文件名 -->
+        </div>
+    </main>
+
+    <footer class="footer">
+        <a href="main.html" class="btn-back">RETURN TO GALLERY</a >
+    </footer>
+
+    <script>
+        // 滚动显现动画
+        const fadeElements = document.querySelectorAll('.fade-in');
+        const fadeObserver = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('active');
+                    fadeObserver.unobserve(entry.target);
+                }
+            });
+        }, {
+            threshold: 0.15
+        });
+        fadeElements.forEach(item => {
+            fadeObserver.observe(item);
+        });
+    </script>
+</body>
+</html>

@@ -1,0 +1,252 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>新疆野狼谷 — JIA YI 摄影日记</title>
+<style>
+    /* 引入字体 */
+    @import url('https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Fraunces:ital,opsz,wght@1,9..144,500;1,9..144,600&family=Nunito:wght@400;500;600;700&display=swap');
+
+    :root {
+        --paper: #efeee8;
+        --ink: #151515;
+        --blue: #8c68cb; /* 你的靛蓝色 */
+        --mono: 'DM Mono', monospace;
+        --sans: 'Nunito', sans-serif;
+        --serif: 'Fraunces', serif;
+    }
+    body {
+    margin: 0;
+    background-image: url('/images/bg3.jpg'); /* 换成你想要的那张大图 */
+    background-size: cover;
+    background-position: center;
+    background-attachment: fixed; /* 滚动网页时，背景图固定不动，非常高级 */
+    background-repeat: no-repeat;
+    color: var(--ink);
+    font-family: var(--sans);
+    overflow-x: hidden;
+    cursor: none;
+}
+
+/* 2. 关键的魔法：用伪元素盖一层毛玻璃 */
+body::before {
+    content: "";
+    position: fixed; /* 固定在最上层，不随滚动条滚动 */
+    top: 0; left: 0; width: 100vw; height: 100vh;
+    /* 半透明颜色，控制透明度 (0.6 表示 60% 不透明) */
+    background-color: rgba(239, 238, 232, 0.6);
+    /* 核心：把背后的图片模糊掉！ */
+    backdrop-filter: blur(20px);
+    -webkit-backdrop-filter: blur(20px); /* 兼容苹果设备 */
+    z-index: -1; /* 放到所有内容的最后面 */
+}
+
+    /* 顶部导航 */
+    .topbar {
+        height: 60px;
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        padding: 0 5vw;
+        border-bottom: 1px solid rgba(0,0,0,0.1);
+        position: fixed; top: 0; left: 0; right: 0;
+        background-color: rgba(255,255,255,0.3);
+        backdrop-filter: blur(10px);
+        -webkit-backdrop-filter: blur(10px);
+        z-index: 100;
+    }
+    .topbar a { text-decoration: none; color: var(--ink); font: 12px var(--mono); letter-spacing: 0.1em; }
+    .topbar a:hover { color: var(--blue); }
+
+    /* 封面大图 */
+    .hero {
+        height: 100vh;
+        background-image: url('/images/landscape.jpg'); /* 你的主图 */
+        background-size: cover;
+        background-position: center;
+        display: flex;
+        align-items: flex-end;
+        padding: 10vw 5vw;
+        box-sizing: border-box;
+        position: relative;
+    }
+    .hero::after { /* 让底部文字更清晰的暗色渐变 */
+        content: ''; position: absolute; inset: 0;
+        background: linear-gradient(to top, rgba(0,0,0,0.7), transparent);
+    }
+    .hero-text { position: relative; z-index: 2; color: white; }
+    .hero-text h1 { font-family: var(--serif); font-size: clamp(40px, 8vw, 100px); margin: 0 0 20px; line-height: 1; font-style: italic; }
+    .hero-text p { font: 14px var(--mono); letter-spacing: 0.05em; }
+
+    /* 文字排版区 */
+    .content-wrap {
+        max-width: 800px;
+        margin: 0 auto;
+        padding: 10vh 5vw;
+    }
+    .content-wrap h2 {
+        font-family: var(--serif);
+        font-size: clamp(30px, 5vw, 50px);
+        font-style: italic;
+        color: #7c3aed;
+        margin-top: 20px;
+    }
+    .content-wrap p {
+        font-size: 18px;
+        line-height: 1.8;
+        color: #2563eb;
+        margin-bottom: 30px;
+    }
+    .content-wrap en-text {
+    font-family: var(--momo);
+    color: #8a8f98;
+    font-size: 0.9rem;
+    line-height: 1.6;
+    margin-top: 0.4rem;
+    }
+
+    /* 照片排版 */
+    .photo-full {
+        width: 100%;
+        margin: 40px 0;
+        border-radius: 4px;
+        overflow: hidden;
+        box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+    }
+    .photo-full img { width: 100%; height: auto; display: block; }
+
+    .photo-grid {
+        display: grid;
+        grid-template-columns: 0.8fr 1.2fr;
+        gap: 20px;
+        margin: 40px 0;
+    }
+    .photo-grid img { width: 100%; height: 100%; object-fit: cover; border-radius: 4px; }
+  .content-wrap {
+  opacity: 0;
+  transform: translateY(60px);
+  transition: opacity 0.9s ease, transform 0.9s ease;
+  will-change: opacity, transform;
+}
+
+/* 滚动到可见区域后触发 */
+.content-wrap.active {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+/* 如果里面的图片也想一起带出来 */
+.content-wrap img {
+  opacity: 0;
+  transform: translateY(40px);
+  transition: opacity 1s ease, transform 1s ease;
+}
+
+.content-wrap.active img {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+    /* 底部 */
+    .footer {
+        text-align: center;
+        padding: 60px 0;
+        border-top: 1px solid rgba(0,0,0,0.1);
+    }
+    .btn-back {
+        display: inline-block;
+        padding: 12px 30px;
+        background: var(--ink);
+        color: var(--paper);
+        text-decoration: none;
+        font-family: var(--mono);
+        font-size: 12px;
+        border-radius: 30px;
+        transition: 0.3s;
+    }
+    .btn-back:hover { background: var(--blue); }
+</style>
+</head>
+<body>
+
+    <div class="topbar">
+        <a href=" ">← BACK TO GALLERY</a >
+        <div style="font-weight: bold; font-family: var(--mono);">STORY / 01</div>
+    </div>
+
+    <!-- 封面图 -->
+    <header class="hero">
+        <div class="hero-text">
+            <h1>野狼谷的牧民</h1>
+            <p>拍摄于 2026.8.2 / 新疆</p >
+        </div>
+    </header>
+
+    <!-- 故事正文区 -->
+    <main class="content-wrap">
+        <h2>“天地辽阔，生命坚韧”</h2>
+        <p>
+            那天我们在新疆的野狼谷。远处，山坡上，牧民正在烤羊肉串与炒饭。
+        </p>
+        <p class="en-text">
+            We were in the Wild Wolf Valley in Xinjiang that day. On the distant hillside, a herdsman was roasting lamb skewers and cooking fried rice.
+        </p>
+        <p>
+            他们支起火炉，在山坡上吆喝着，风掠过山谷，我感受到一种独特的生命力与韧劲。
+        </p>
+        <p class="en-text">
+            They light their stoves and call out across the hills. As wind sweeps through the valley, I sense a rare vitality and resilience.
+        </p>
+        <!-- 全宽大图 -->
+        <div class="photo-full">
+            <img src="/images/s103.jpg" alt="野狼谷的山坡">
+        </div>
+         <p>
+            这种烟火气恰恰是城市生活中十分罕见的，我颇为触动，于是匆匆按下了快门。
+        <p class="en-text">
+            This kind of earthly warmth is seldom seen in city life. Deeply moved, I quickly pressed the shutter.
+        </p>
+
+        <!-- 两图并排 -->
+        <div class="photo-grid">
+            <img src="/images/s101.jpg" alt="细节1">
+            <img src="/images/s102.jpg" alt="细节2">
+        </div>
+        <p>
+            山坡上造型特异的石头：几颗形状各异的石子在磐石上错落有致地磊落着，远处是一望无际的草原和蓝蓝的天。
+        </p>
+        <p class="en-text">
+            Oddly shaped stones pile up on the hillside. Rocks of varied forms scatter naturally across the bedrock, with endless grasslands and a bright blue sky stretching into the distance.
+        </p>
+
+        <p>
+            返程途中，偶遇一片林地，仿佛山野间之静谧一隅。云浮在林梢之上，草地与森林构成了一片奇异又柔和的地貌，时间仿佛停滞在这一瞬。
+        </p>
+        <p class="en-text">
+            On the road trip through Wild Wolf Valley, we chanced upon a woodland, a quiet nook tucked in the mountains. Clouds hang above the treetops. Meadows and forests form this strange, gentle landscape, as if time has paused for a moment.
+        </p>
+   </main>
+    <p footer class="footer">
+        <a href="main.html" class="btn-back">RETURN TO GALLERY</a >
+    </footer>
+    <script>
+        const contentWrap = document.querySelectorAll('.content-wrap');
+
+const observer = new IntersectionObserver((entries) => {
+  entries.forEach(entry => {
+    if (entry.isIntersecting) {
+      entry.target.classList.add('active');
+    }
+  });
+}, {
+  threshold: 0.15
+});
+
+contentWrap.forEach(item => {
+  observer.observe(item);
+});
+    </script>
+
+</body>
+</html>

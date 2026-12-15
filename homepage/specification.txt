@@ -1,0 +1,39 @@
+HTML Tags Used:
+1. <!DOCTYPE html> - Declares the document type.
+2. <html> - The root element of the page.
+3. <head> - Contains metadata, title, and links to fonts/styles.
+4. <meta> - Sets character encoding and mobile viewport.
+5. <title> - Sets the browser tab title.
+6. <link> - Connects external Google Fonts and Bootstrap.
+7. <style> - Contains internal CSS rules (and/or external stylesheet link).
+8. <body> - Holds all visible content.
+9. <header> - Top navigation bar / hero header.
+10. <nav> - Navigation links (Places, Frames, About, Say Hello).
+11. <main> - Wraps the main content sections.
+12. <section> - Divides the page into thematic sections.
+13. <div> - Layout containers for cards, grids, and photo wrappers.
+14. <a> - Links to story pages (story1.html - story6.html) and back to home.
+15. <img> - Displays photography and portrait images.
+16. <h1>, <h2>, <h3> - Headings for hero, sections, and about block.
+17. <p> - Paragraphs and narrative story text.
+18. <figcaption> - Captions under gallery photos.
+19. <footer> - Bottom footer and return button.
+20. <script> - Embedded JavaScript for scroll animations and interactions.
+
+CSS Properties Used:
+1. background-image / background-size / background-position - Sets hero and page background images.
+2. display: grid / flex - Builds the 12-column gallery and centered card layouts.
+3. color / background-color - Sets text and container colors.
+4. margin / padding - Controls spacing around elements.
+5. border-radius / box-shadow - Creates rounded cards and subtle shadows.
+6. font-family / font-size - Applies custom typography.
+7. backdrop-filter: blur() - Creates the frosted glass effect.
+8. transition / transform - Adds hover scale and smooth animations.
+9. opacity - Controls transparency and fade-in effects.
+10. object-fit: cover - Ensures images fill their frames without distortion.
+
+JavaScript Usage:
+I used JavaScript with IntersectionObserver to create scroll-reveal fade-in animations for gallery items and story paragraphs, plus a local clock updater and custom cursor hover effects.
+
+Bootstrap Usage:
+I included Bootstrap 5.3 via CDN to leverage its base styling/reset and utility classes alongside my custom CSS.

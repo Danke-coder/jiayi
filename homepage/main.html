@@ -1,0 +1,1674 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#efeee8">
+<title>ELSEWHERE — My Visual Diary</title>
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=DM+Sans:wght@400;500;600;700;800&family=Playfair+Display:ital,wght@0,500;0,600;0,700;1,500;1,600&display=swap" rel="stylesheet">
+
+<style>
+:root{
+  --paper:#dcd3ec;
+  --ink:#171816;
+  --muted:#77786f;
+  --line:rgba(23,24,22,.22);
+  --acid:#d7f05b;
+  --pink:#f0a9b8;
+  --serif:"Playfair Display",Georgia,serif;
+  --sans:"DM Sans","Noto Sans SC",Arial,sans-serif;
+  --mono:"DM Mono",monospace;
+}
+
+*{box-sizing:border-box}
+
+html{
+  scroll-behavior:smooth;
+  scroll-padding-top:76px;
+}
+
+body{
+  margin:0;
+  background:var(--paper);
+  color:var(--ink);
+  font-family:var(--sans);
+  overflow-x:hidden;
+  cursor:none;
+}
+
+a,button{color:inherit}
+button{font:inherit}
+
+::selection{
+  background:var(--acid);
+  color:var(--ink);
+}
+
+#progress{
+  position:fixed;
+  z-index:120;
+  top:0;
+  left:0;
+  height:3px;
+  width:0;
+  background:var(--ink);
+}
+
+.cursor{
+  position:fixed;
+  z-index:200;
+  left:0;
+  top:0;
+  width:12px;
+  height:12px;
+  border:1px solid var(--ink);
+  border-radius:50%;
+  pointer-events:none;
+  transform:translate(-50%,-50%);
+  transition:width .22s,height .22s,background .22s;
+  mix-blend-mode:difference;
+}
+
+.cursor.big{
+  width:52px;
+  height:52px;
+  background:var(--acid);
+  border-color:var(--acid);
+}
+
+/* NAVIGATION */
+
+.topbar{
+  height:58px;
+  padding:0 3.2vw;
+  position:fixed;
+  z-index:100;
+  inset:0 0 auto;
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  border-bottom:1px solid var(--line);
+  background:rgba(239,238,232,.88);
+  backdrop-filter:blur(14px);
+}
+
+.brand,.nav,.topbar .micro{
+  font:10px var(--mono);
+  letter-spacing:.06em;
+}
+
+.brand{
+  text-decoration:none;
+  white-space:nowrap;
+}
+
+.nav{
+  display:flex;
+  gap:clamp(16px,3.7vw,56px);
+}
+
+.nav a{
+  text-decoration:none;
+  position:relative;
+  padding:8px 0;
+}
+
+.nav a:after{
+  content:"";
+  position:absolute;
+  left:0;
+  bottom:2px;
+  width:0;
+  height:1px;
+  background:var(--ink);
+  transition:width .3s;
+}
+
+.nav a:hover:after{width:100%}
+
+main{padding-top:58px}
+
+.micro,.eyebrow{
+  font:10px var(--mono);
+  letter-spacing:.09em;
+  text-transform:uppercase;
+}
+
+/* HERO */
+
+.hero {
+background-image: url("/images/bg2.jpg");
+background-size: cover;
+background-position: center;
+background-repeat: no-repeat;
+min-height: 100vh;
+}
+
+.hero:before{
+  content:"";
+  position:absolute;
+  width:42vw;
+  height:42vw;
+  max-width:620px;
+  max-height:620px;
+  border:1px solid var(--line);
+  border-radius:50%;
+  right:-12vw;
+  top:8%;
+  pointer-events:none;
+}
+
+.hero:after{
+  content:"";
+  position:absolute;
+  width:27vw;
+  height:27vw;
+  max-width:400px;
+  max-height:400px;
+  border:1px solid var(--line);
+  border-radius:50%;
+  right:-4vw;
+  top:18%;
+  pointer-events:none;
+}
+
+.hero-top{
+  display:flex;
+  justify-content:space-between;
+  align-items:flex-start;
+  gap:30px;
+  position:relative;
+  z-index:1;
+}
+
+.hero-eyebrow{display:inline-block}
+
+.hero-note{
+  max-width:210px;
+  text-align:right;
+  color:var(--muted);
+  font:10px/1.8 var(--mono);
+  letter-spacing:.04em;
+}
+
+.hero h1{
+  position:relative;
+  z-index:1;
+  font-size:clamp(64px,13.5vw,198px);
+  line-height:.78;
+  letter-spacing:-.085em;
+  font-weight:800;
+  margin:9vh 0 7vh;
+  max-width:1250px;
+}
+
+.hero h1 span{display:block}
+
+.hero h1 .title-sans{
+  font-family:var(--sans);
+  transform:translateX(-.025em);
+}
+
+.hero h1 .title-serif{
+  font-family:var(--serif);
+  font-weight:500;
+  font-style:italic;
+  letter-spacing:-.075em;
+  margin-left:19vw;
+  color:transparent;
+  -webkit-text-stroke:1.4px var(--ink);
+}
+
+.hero-stamp{
+  position:absolute;
+  z-index:2;
+  right:13vw;
+  top:34%;
+  width:clamp(95px,12vw,165px);
+  aspect-ratio:1;
+  border:1px solid var(--ink);
+  border-radius:50%;
+  display:grid;
+  place-items:center;
+  text-align:center;
+  font:9px/1.5 var(--mono);
+  transform:rotate(12deg);
+  background:var(--acid);
+  animation:float 5s ease-in-out infinite;
+}
+
+.hero-stamp b{
+  font:italic 36px var(--serif);
+  display:block;
+}
+
+@keyframes float{
+  50%{transform:translateY(-12px) rotate(3deg)}
+}
+
+.hero-bottom{
+  display:flex;
+  justify-content:space-between;
+  align-items:end;
+  gap:20px;
+  position:relative;
+  z-index:1;
+}
+
+.hero-bottom p{
+  max-width:340px;
+  font-size:14px;
+  line-height:1.65;
+  margin:0;
+}
+
+.scroll-cue{
+  font:10px var(--mono);
+  display:flex;
+  align-items:center;
+  gap:12px;
+}
+
+.scroll-cue:before{
+  content:"";
+  width:42px;
+  height:1px;
+  background:var(--ink);
+}
+
+/* MOVING TEXT */
+
+.marquee{
+  overflow:hidden;
+  white-space:nowrap;
+  border-block:1px solid var(--ink);
+  background:var(--acid);
+  padding:13px 0;
+  font:11px var(--mono);
+  letter-spacing:.08em;
+}
+
+.marquee-track{
+  display:inline-block;
+  min-width:200%;
+  animation:marquee 28s linear infinite;
+}
+
+.marquee:hover .marquee-track{
+  animation-play-state:paused;
+}
+
+@keyframes marquee{
+  to{transform:translateX(-50%)}
+}
+
+/* SECTIONS */
+
+.section{padding:8vw 3.2vw}
+
+.section-head{
+  display:flex;
+  justify-content:space-between;
+  align-items:end;
+  gap:20px;
+  border-bottom:1px solid var(--line);
+  padding-bottom:16px;
+  margin-bottom:34px;
+}
+
+.section-head h2{
+  font-size:clamp(42px,7.3vw,104px);
+  line-height:.83;
+  letter-spacing:-.075em;
+  margin:0;
+  font-weight:700;
+}
+
+.section-head .micro{
+  text-align:right;
+  color:var(--muted);
+  line-height:1.7;
+}
+
+/* INTRODUCTION */
+
+.intro-grid{
+  display:grid;
+  grid-template-columns:1fr 2fr;
+  gap:5vw;
+  align-items:start;
+}
+
+.intro-aside{
+  font:10px/1.8 var(--mono);
+  color:var(--muted);
+}
+
+.intro-copy{
+  font-size:clamp(24px,4.1vw,57px);
+  line-height:1.12;
+  letter-spacing:-.055em;
+  max-width:940px;
+  margin:0;
+}
+
+.intro-copy em{
+  font-family:var(--serif);
+  font-weight:500;
+}
+
+.red-underline{
+  text-decoration:underline;
+  text-decoration-color:var(--pink);
+  text-decoration-thickness:5px;
+  text-underline-offset:8px;
+}
+
+/* FILTER BUTTONS */
+
+.filters{
+  display:flex;
+  gap:8px;
+  flex-wrap:wrap;
+  margin:30px 0 46px;
+}
+
+.filter{
+  border:1px solid var(--line);
+  background:transparent;
+  border-radius:99px;
+  padding:10px 16px;
+  font:10px var(--mono);
+  cursor:none;
+  transition:.25s;
+}
+
+.filter:hover,.filter.active{
+  background:var(--ink);
+  color:var(--paper);
+  border-color:var(--ink);
+}
+
+/* ASYMMETRICAL PHOTO GALLERY */
+
+.gallery{
+  display:grid;
+  grid-template-columns:repeat(12,minmax(0,1fr));
+  column-gap:clamp(12px,2vw,28px);
+  row-gap:clamp(48px,8vw,116px);
+  align-items:start;
+}
+
+.photo{
+  display:block;
+  position:relative;
+  text-decoration:none;
+  min-width:0;
+  isolation:isolate;
+}
+
+.photo .image{
+  position:relative;
+  overflow:hidden;
+  background:#d5d3ca;
+  aspect-ratio:4/5;
+  border-radius:2px;
+}
+
+.photo img{
+  display:block;
+  width:100%;
+  height:100%;
+  object-fit:cover;
+  transition:
+    transform .9s cubic-bezier(.2,.7,.2,1),
+    filter .5s;
+  filter:grayscale(100%);
+}
+
+.photo:hover img{
+  transform:scale(1.055);
+  filter:grayscale(0);
+}
+
+.photo .image:before{
+  content:attr(data-index);
+  position:absolute;
+  z-index:2;
+  top:14px;
+  left:15px;
+  color:white;
+  font:10px var(--mono);
+  mix-blend-mode:difference;
+}
+
+.photo .image:after{
+  content:"OPEN FRAME ↗";
+  position:absolute;
+  right:12px;
+  bottom:12px;
+  background:var(--acid);
+  color:var(--ink);
+  padding:9px 11px;
+  font:9px var(--mono);
+  opacity:0;
+  transform:translateY(8px);
+  transition:.3s;
+}
+
+.photo:hover .image:after{
+  opacity:1;
+  transform:none;
+}
+
+.photo figcaption{
+  display:flex;
+  justify-content:space-between;
+  gap:12px;
+  padding-top:11px;
+  font:9px var(--mono);
+  letter-spacing:.04em;
+  text-transform:uppercase;
+}
+
+.photo figcaption span:last-child{
+  color:var(--muted);
+  text-align:right;
+}
+
+/* STAGGERED POSITIONS */
+
+.p1{
+  grid-column:1/6;
+  margin-top:0;
+}
+
+.p1 .image{aspect-ratio:1.08/1}
+
+.p2{
+  grid-column:8/13;
+  margin-top:10vw;
+}
+
+.p2 .image{aspect-ratio:4/5}
+
+.p3{
+  grid-column:2/6;
+  margin-top:-1vw;
+}
+
+.p3 .image{aspect-ratio:4/5}
+
+.p4{
+  grid-column:7/13;
+  margin-top:7vw;
+}
+
+.p4 .image{aspect-ratio:1.22/1}
+
+.p5{
+  grid-column:1/5;
+  margin-top:3vw;
+}
+
+.p5 .image{aspect-ratio:4/5}
+
+.p6{
+  grid-column:7/12;
+  margin-top:-1vw;
+}
+
+.p6 .image{aspect-ratio:1.08/1}
+
+.photo.hidden{display:none}
+
+/* STATEMENT */
+
+.statement{
+  background:var(--ink);
+  color:var(--paper);
+  padding:9vw 3.2vw;
+  position:relative;
+  overflow:hidden;
+}
+
+.statement:after{
+  content:"✳";
+  position:absolute;
+  right:5vw;
+  top:8%;
+  font-size:clamp(120px,25vw,360px);
+  line-height:1;
+  color:rgba(239,238,232,.07);
+  animation:spin 40s linear infinite;
+}
+
+@keyframes spin{
+  to{transform:rotate(360deg)}
+}
+
+.statement .micro{
+  color:#aaa;
+  position:relative;
+  z-index:1;
+}
+
+.statement h2{
+  position:relative;
+  z-index:1;
+  font-size:clamp(48px,10vw,145px);
+  letter-spacing:-.075em;
+  line-height:.88;
+  margin:7vw 0 5vw;
+  max-width:1100px;
+}
+
+.statement h2 em{
+  font-family:var(--serif);
+  font-weight:500;
+}
+
+.statement h2 span{color:var(--acid)}
+
+.statement-foot{
+  display:flex;
+  justify-content:space-between;
+  align-items:end;
+  font:10px/1.7 var(--mono);
+  color:#aaa;
+  position:relative;
+  z-index:1;
+}
+
+.statement-foot strong{
+  color:var(--acid);
+  font-weight:500;
+}
+
+/* ABOUT */
+
+.about-grid{
+  display:grid;
+  grid-template-columns:1fr 1.1fr;
+  gap:6vw;
+}
+
+.portrait{
+  height:clamp(300px,52vw,650px);
+  overflow:hidden;
+  background:#d0cec5;
+  position:relative;
+}
+
+.portrait img{
+  width:100%;
+  height:100%;
+  object-fit:cover;
+  filter:grayscale(0%) saturate(1.05) brightness(1.02);
+  transition:.7s;
+}
+
+.portrait:hover img{
+  filter:grayscale(0);
+  transform:scale(1.035);
+}
+
+.about-text{
+  display:flex;
+  flex-direction:column;
+  justify-content:space-between;
+}
+
+.about-text h3{
+  font-size:clamp(34px,5vw,70px);
+  letter-spacing:-.06em;
+  line-height:.98;
+  margin:22px 0 30px;
+}
+
+.about-text h3 em{
+  font-family:var(--serif);
+  font-weight:500;
+}
+
+.about-text p{
+  font-size:15px;
+  line-height:1.8;
+  max-width:520px;
+}
+
+.facts{
+  border-top:1px solid var(--line);
+  margin-top:35px;
+}
+
+.fact{
+  display:flex;
+  justify-content:space-between;
+  gap:20px;
+  padding:13px 0;
+  border-bottom:1px solid var(--line);
+  font:10px var(--mono);
+}
+
+.fact span:last-child{
+  color:var(--muted);
+  text-align:right;
+}
+
+/* CONTACT */
+
+.contact{
+  background:var(--pink);
+  padding:7vw 3.2vw 3vw;
+}
+
+.contact h2{
+  font-size:clamp(58px,12vw,170px);
+  line-height:.82;
+  letter-spacing:-.08em;
+  margin:7vw 0 6vw;
+}
+
+.contact h2 span{
+  font-family:var(--serif);
+  font-weight:500;
+  font-style:italic;
+}
+
+.contact-bottom{
+  display:flex;
+  justify-content:space-between;
+  align-items:end;
+  gap:20px;
+  border-top:1px solid rgba(0,0,0,.35);
+  padding-top:16px;
+  font:10px/1.7 var(--mono);
+}
+
+.contact a{
+  text-decoration:none;
+  border-bottom:1px solid;
+  padding-bottom:4px;
+  transition:opacity .2s;
+}
+
+.contact a:hover{opacity:.55}
+
+footer{
+  padding:17px 3.2vw;
+  display:flex;
+  justify-content:space-between;
+  gap:20px;
+  font:9px var(--mono);
+  color:var(--muted);
+}
+
+/* SCROLL ANIMATION */
+
+.reveal{
+  opacity:0;
+  transform:translateY(32px);
+  transition:opacity .8s,transform .8s;
+}
+
+.reveal.visible{
+  opacity:1;
+  transform:none;
+}
+
+/* LIGHTBOX */
+
+.lightbox{
+  position:fixed;
+  inset:0;
+  z-index:180;
+  background:rgba(13,14,13,.97);
+  display:none;
+  align-items:center;
+  justify-content:center;
+  padding:5vw;
+}
+
+.lightbox.open{display:flex}
+
+.lightbox img{
+  max-width:min(82vw,1100px);
+  max-height:78vh;
+  object-fit:contain;
+  filter:grayscale(100%);
+}
+
+.lightbox-close,
+.lightbox-arrow,
+.lightbox-prev{
+  position:absolute;
+  background:transparent;
+  color:white;
+  border:1px solid rgba(255,255,255,.5);
+  font:10px var(--mono);
+  cursor:none;
+  padding:12px 15px;
+}
+
+.lightbox-close{
+  right:3vw;
+  top:3vh;
+  border-radius:50%;
+  width:44px;
+  height:44px;
+  font:20px var(--sans);
+  padding:0;
+}
+
+.lightbox-arrow{
+  right:4vw;
+  bottom:4vh;
+}
+
+.lightbox-prev{
+  left:4vw;
+  bottom:4vh;
+}
+
+.lightbox-caption{
+  position:absolute;
+  left:4vw;
+  bottom:4vh;
+  color:white;
+  font:10px/1.7 var(--mono);
+  max-width:42vw;
+}
+
+.lightbox-count{
+  position:absolute;
+  right:4vw;
+  top:4vh;
+  color:#aaa;
+  font:10px var(--mono);
+}
+
+/* MOBILE */
+
+@media(max-width:700px){
+
+  body{cursor:auto}
+
+  .cursor{display:none}
+
+  .topbar{
+    height:52px;
+    padding:0 5vw;
+  }
+
+  .topbar .micro{display:none}
+
+  .nav{gap:12px}
+
+  .nav a{font-size:8px}
+
+  main{padding-top:52px}
+
+  .hero{
+    min-height:76svh;
+    padding:12vw 5vw 7vw;
+  }
+
+  .hero-top{gap:12px}
+
+  .hero-note{
+    max-width:130px;
+    font-size:8px;
+  }
+
+  .hero h1{
+    font-size:17vw;
+    margin:17vh 0 13vh;
+  }
+
+  .hero h1 .title-serif{
+    margin-left:8vw;
+    -webkit-text-stroke:1px;
+  }
+
+  .hero-stamp{
+    right:9vw;
+    top:32%;
+    width:82px;
+    font-size:7px;
+  }
+
+  .hero-stamp b{font-size:26px}
+
+  .hero-bottom p{
+    font-size:12px;
+    max-width:220px;
+  }
+
+  .section{padding:18vw 5vw}
+
+  .section-head h2{font-size:13vw}
+
+  .section-head .micro{font-size:8px}
+
+  .intro-grid,.about-grid{
+    grid-template-columns:1fr;
+    gap:24px;
+  }
+
+  .intro-copy{font-size:8vw}
+
+  .gallery{
+    column-gap:12px;
+    row-gap:42px;
+  }
+
+  .p1{grid-column:1/9}
+
+  .p2{
+    grid-column:5/13;
+    margin-top:8vw;
+  }
+
+  .p3{
+    grid-column:1/8;
+    margin-top:0;
+  }
+
+  .p4{
+    grid-column:5/13;
+    margin-top:5vw;
+  }
+
+  .p5{
+    grid-column:1/8;
+    margin-top:0;
+  }
+
+  .p6{
+    grid-column:5/13;
+    margin-top:5vw;
+  }
+
+  .photo figcaption{
+    font-size:7px;
+    flex-direction:column;
+    gap:4px;
+  }
+
+  .photo figcaption span:last-child{text-align:left}
+
+  .statement{padding:18vw 5vw}
+
+  .statement h2{
+    font-size:14vw;
+    margin:20vw 0;
+  }
+
+  .statement-foot{font-size:8px}
+
+  .portrait{height:105vw}
+
+  .about-text h3{font-size:12vw}
+
+  .about-text p{font-size:13px}
+
+  .contact{padding:18vw 5vw 6vw}
+
+  .contact h2{
+    font-size:17vw;
+    margin:22vw 0 20vw;
+  }
+
+  .contact-bottom{
+    font-size:8px;
+    flex-wrap:wrap;
+  }
+
+  footer{
+    padding:15px 5vw;
+    font-size:8px;
+  }
+
+  .lightbox{padding:5vw}
+
+  .lightbox img{
+    max-width:90vw;
+    max-height:68vh;
+  }
+
+  .lightbox-caption{
+    bottom:11vh;
+    max-width:65vw;
+    font-size:8px;
+  }
+}
+
+@media(prefers-reduced-motion:reduce){
+  *,
+  *:before,
+  *:after{
+    scroll-behavior:auto!important;
+    animation-duration:.01ms!important;
+    transition-duration:.01ms!important;
+  }
+}
+</style>
+</head>
+
+<body>
+
+<div id="progress"></div>
+<div class="cursor" id="cursor"></div>
+
+<header class="topbar">
+
+  <a class="brand" href="#top">ELSEWHERE® / VISUAL DIARY</a>
+
+  <nav class="nav">
+    <a href="#places">PLACES</a>
+    <a href="#frames">FRAMES</a>
+    <a href="#about">ABOUT</a>
+    <a href="#contact">SAY HELLO</a>
+  </nav>
+  <span class="micro" id="clock">LOCAL TIME — --:--</span>
+
+</header>
+
+<main id="top">
+
+  <!-- HERO -->
+
+  <section class="hero">
+
+    <div class="hero-top">
+
+      <span class="hero-eyebrow">A PERSONAL ARCHIVE / 2026</span>
+
+      <div class="hero-note">
+        A PORTFOLIO<br>
+        AN INTRODUCTION<br>
+        THE WAY I CAPTURE LIFE<br>
+        THE BEST WAY TO LEARN ABOUT ME.
+      </div>
+
+    </div>
+
+    <h1>
+      <span class="title-sans">PHOTOGRAPHY</span>
+      <span class="title-serif">GALLERY</span>
+    </h1>
+
+    <div class="hero-stamp">
+      A FRAME<br>
+      OF MIND
+      <b>✳</b>
+      EST. 2026
+    </div>
+
+    <div class="hero-bottom">
+
+      <p>
+        I go places, get distracted, take photographs,
+        and come back with more questions than answers.
+      </p>
+
+      <span class="scroll-cue">SCROLL TO WANDER ↓</span>
+
+    </div>
+
+  </section>
+
+  <!-- MARQUEE -->
+
+  <div class="marquee">
+    <div class="marquee-track">
+      I'D RATHER GET LOST THAN FOLLOW THE ITINERARY ✳
+      LOOK CLOSER ✳
+      COLLECT MOMENTS, NOT CHECKPOINTS ✳
+      THE WORLD IS NOT A BACKDROP ✳
+      I'D RATHER GET LOST THAN FOLLOW THE ITINERARY ✳
+      LOOK CLOSER ✳
+      COLLECT MOMENTS, NOT CHECKPOINTS ✳
+      THE WORLD IS NOT A BACKDROP ✳
+    </div>
+  </div>
+
+  <!-- PLACES -->
+
+  <section class="section reveal" id="places">
+
+    <div class="section-head">
+
+      <h2>THE<br>OUT THERE.</h2>
+
+      <div class="micro">
+        01 — PLACES I'VE BEEN<br>
+        AND PLACES THAT STAYED.
+      </div>
+
+    </div>
+
+    <div class="intro-grid">
+
+      <div class="intro-aside">
+        A ROUGH MAP OF<br>
+        MY CURIOSITY.<br><br>
+        NO STAR RATINGS.<br>
+        NO TOP TEN LISTS.<br>
+        JUST MEMORIES.
+      </div>
+
+      <p class="intro-copy">
+        Some places stay with you long after you leave.
+        I keep returning to them through a frame — a landscape,
+        a passing stranger, a quiet corner of a city.
+        <em class="red-underline">
+          Photography is my way of paying attention.
+        </em>
+      </p>
+
+    </div>
+
+  </section>
+
+  <!-- FRAMES -->
+
+  <section class="section reveal" id="frames" style="padding-top:0">
+
+    <div class="section-head">
+
+      <h2>FOUND<br>IN THE WILD.</h2>
+
+      <div class="micro">
+        02 — PHOTOGRAPHS<br>
+        CLICK ANY FRAME TO OPEN ↗
+      </div>
+
+    </div>
+
+    <!-- FILTERS -->
+
+    <div class="filters" role="group" aria-label="Filter photographs">
+
+      <button class="filter active" data-filter="all">
+        ALL FRAMES / 06
+      </button>
+
+      <button class="filter" data-filter="landscape">
+        LANDSCAPES
+      </button>
+
+      <button class="filter" data-filter="city">
+        CITY LIFE
+      </button>
+
+      <button class="filter" data-filter="details">
+        ODD DETAILS
+      </button>
+
+    </div>
+
+    <!-- PHOTO GALLERY -->
+
+    <div class="gallery">
+
+      <!-- PHOTO 01 -->
+
+      <a href="story1.html"
+         class="photo p1"
+         data-category="landscape"
+         data-title="山坡上的牧民 / 新疆·野狼谷 / 2026.8.2">
+
+        <div class="image" data-index="01">
+
+          <img
+            loading="lazy"
+            src="/images/landscape.jpg"
+            alt="新疆野狼谷，山坡上的牧民">
+
+        </div>
+
+        <figcaption>
+          <span>新疆·野狼谷</span>
+          <span>LANDSCAPE / 01</span>
+        </figcaption>
+
+      </a>
+
+      <!-- PHOTO 02 -->
+       <a href="story2.html" class="photo p2"
+data-category="A glance of KL"
+data-title="THE KUALA LUMPUR /2025.2.11">
+<div class="image" data-index="04">
+
+<img loading="lazy" data-index="05"
+src="/images/citylife.jpg"
+alt="City skyline at dusk">
+</div>
+<figcaption>
+<span>A city in a hurry</span>
+<span>CITY / 02</span>
+</figcaption>
+</a>
+
+      <a href="story3.html"
+         class="photo p3"
+         data-category="landscape"
+         data-title="赛里木湖·雨 / 2026.8.5">
+
+        <div class="image" data-index="04">
+
+          <img
+            loading="lazy"
+            src="/images/details.jpg"
+            alt="赛里木湖雨中的风景"
+          >
+
+        </div>
+
+        <figcaption>
+          <span>Sayram Lake</span>
+          <span>LANDSCAPE / 04</span>
+        </figcaption>
+
+      </a>
+      <a href="story4.html"
+         class="photo p4"
+         data-category="city"
+         data-title="世界上最繁忙的海峡·马六甲纪事 / 2025.2.13">
+
+        <div class="image" data-index="02">
+
+          <img
+            loading="lazy"
+            src="/images/Melaka.jpg"
+            alt="马六甲海峡"
+          >
+
+        </div>
+
+        <figcaption>
+          <span>Strait of Malacca</span>
+          <span>SEASCAPE / 02</span>
+        </figcaption>
+
+      </a>
+
+      <!-- PHOTO 03 -->
+
+      <a href="story5.html"
+         class="photo p5"
+         data-category="details"
+         data-title="戏水的孩子·小憩 / 吉隆坡 KLCC 公园 / 2025.2.10">
+
+        <div class="image" data-index="03">
+
+          <img
+            loading="lazy"
+            src="/images/human.jpg"
+            alt="吉隆坡 KLCC 公园里的孩子"
+          >
+
+        </div>
+
+        <figcaption>
+          <span>A quiet pause in KL</span>
+          <span>DETAILS / 03</span>
+        </figcaption>
+
+      </a>
+
+      <a href="story6.html"
+         class="photo p6"
+         data-category="landscape"
+         data-title="北京的最后一天 / 北海公园 / 2026.4.25">
+
+        <div class="image" data-index="06">
+
+          <img
+            loading="lazy"
+            src="/images/Peking.jpg"
+            alt="北京北海公园的白塔与湖面"
+          >
+
+        </div>
+
+        <figcaption>
+          <span>PEKING</span>
+          <span>MEMORIES / 06</span>
+        </figcaption>
+
+      </a>
+
+    </div>
+
+  </section>
+
+  <!-- STATEMENT -->
+
+  <section class="statement reveal">
+
+    <div class="micro">
+      A NOTE TO MY FUTURE SELF / 003
+    </div>
+
+    <h2>
+      THE POINT<br>
+      IS NOT TO<br>
+      <em>get somewhere.</em><br>
+      IT'S TO <span>NOTICE.</span>
+    </h2>
+
+    <div class="statement-foot">
+
+      <span>
+        KEEP YOUR EYES OPEN.<br>
+        KEEP YOUR PLANS LOOSE.
+      </span>
+
+      <strong>— A WORK IN PROGRESS ↗</strong>
+
+    </div>
+
+  </section>
+
+  <!-- ABOUT -->
+
+  <section class="section reveal" id="about">
+
+    <div class="section-head">
+
+      <h2>THE HUMAN<br>BEHIND IT.</h2>
+
+      <div class="micro">
+        03 — A LITTLE ABOUT ME<br>
+        NOT THE WHOLE STORY.
+      </div>
+
+    </div>
+
+    <div class="about-grid">
+
+      <div class="portrait">
+
+        <img
+          loading="lazy"
+          src="/homepage/self.jpg"
+          alt="Portrait placeholder"
+        >
+
+      </div>
+
+      <div class="about-text">
+
+        <div>
+
+          <div class="micro">
+            CURRENTLY COLLECTING / 2026
+          </div>
+
+          <h3>
+            Part-time planner.<br>
+            Full-time <em>daydreamer.</em>
+          </h3>
+
+          <p>
+            I'm someone who likes taking the longer route,
+            looking at things twice, and photographing things
+            that probably don't need photographing.
+            Travel gives me distance; photography gives me
+            a reason to pay attention.
+          </p>
+
+          <p>
+            This little corner of the internet is where those
+            habits meet. No grand philosophy. Just an ongoing
+            attempt to stay curious.
+          </p>
+
+        </div>
+
+        <div class="facts">
+
+          <div class="fact">
+            <span>BASED BETWEEN</span>
+            <span>HERE & THERE</span>
+          </div>
+
+          <div class="fact">
+            <span>OFTEN FOUND</span>
+            <span>WITH A CAMERA</span>
+          </div>
+
+          <div class="fact">
+            <span>FAVOURITE PLAN</span>
+            <span>NO FIXED PLAN</span>
+          </div>
+
+          <div class="fact">
+            <span>STATUS</span>
+            <span>STILL LOOKING ↗</span>
+          </div>
+
+        </div>
+
+      </div>
+
+    </div>
+
+  </section>
+
+  <!-- CONTACT -->
+
+  <section class="contact reveal" id="contact">
+
+    <div class="micro">
+      04 — YOUR TURN / DON'T BE A STRANGER
+    </div>
+
+    <h2>
+      HAVE A<br>
+      <span>good</span> DAY.<br>
+      OR A GOOD<br>
+      STORY.
+    </h2>
+
+    <div class="contact-bottom">
+
+      <span>
+        IF YOU'VE MADE IT THIS FAR,<br>
+        WE PROBABLY HAVE SOMETHING TO TALK ABOUT.
+      </span>
+
+      <a href="mailto:hello@example.com">
+        SAY HELLO ↗
+      </a>
+
+      <span>© 2026 / MADE WHILE WANDERING</span>
+
+    </div>
+
+  </section>
+
+</main>
+
+<footer>
+
+  <span>ELSEWHERE® — PERSONAL VISUAL DIARY</span>
+
+  <span>TAKE THE SCENIC ROUTE ↗</span>
+
+</footer>
+
+<!-- LIGHTBOX -->
+
+<div class="lightbox"
+     id="lightbox"
+     aria-modal="true"
+     role="dialog"
+     aria-label="Photograph viewer">
+
+  <button class="lightbox-close"
+          id="closeLightbox"
+          aria-label="Close">
+    ×
+  </button>
+
+  <div class="lightbox-count" id="lightboxCount">
+    01 / 06
+  </div>
+
+  <button class="lightbox-prev" id="prevImage">
+    ← PREVIOUS
+  </button>
+
+  <img id="lightboxImg" alt="">
+
+  <div class="lightbox-caption" id="lightboxCaption"></div>
+
+  <button class="lightbox-arrow" id="nextImage">
+    NEXT FRAME ↗
+  </button>
+
+</div>
+<script>
+
+/* CUSTOM CURSOR */
+
+const cursor = document.getElementById('cursor');
+
+if (window.matchMedia('(pointer:fine)').matches) {
+
+  document.addEventListener('mousemove', e => {
+
+    cursor.style.left = e.clientX + 'px';
+    cursor.style.top = e.clientY + 'px';
+
+  });
+
+  document.querySelectorAll('a,button,.photo').forEach(el => {
+
+    el.addEventListener('mouseenter', () => {
+      cursor.classList.add('big');
+    });
+
+    el.addEventListener('mouseleave', () => {
+      cursor.classList.remove('big');
+    });
+
+  });
+
+}
+
+
+/* LOCAL CLOCK */
+
+const clock = document.getElementById('clock');
+
+function updateClock() {
+
+  clock.textContent = 'LOCAL TIME — ' +
+    new Intl.DateTimeFormat('en-GB', {
+      hour: '2-digit',
+      minute: '2-digit'
+    }).format(new Date());
+
+}
+
+updateClock();
+
+setInterval(updateClock, 30000);
+
+
+/* SCROLL PROGRESS */
+
+const progress = document.getElementById('progress');
+
+window.addEventListener('scroll', () => {
+
+  const max =
+    document.documentElement.scrollHeight - window.innerHeight;
+
+  progress.style.width =
+    (max > 0 ? window.scrollY / max * 100 : 0) + '%';
+
+}, { passive: true });
+
+
+/* SCROLL REVEAL */
+
+const observer = new IntersectionObserver(entries => {
+
+  entries.forEach(entry => {
+
+    if (entry.isIntersecting) {
+
+      entry.target.classList.add('visible');
+
+      observer.unobserve(entry.target);
+
+    }
+
+  });
+
+}, { threshold: .12 });
+
+document.querySelectorAll('.reveal').forEach(el => {
+  observer.observe(el);
+});
+
+
+/* PHOTO FILTER */
+
+const filters = document.querySelectorAll('.filter');
+
+const photoCards = [
+  ...document.querySelectorAll('.photo')
+];
+
+filters.forEach(btn => {
+
+  btn.addEventListener('click', () => {
+
+    document.querySelector('.filter.active')
+      ?.classList.remove('active');
+
+    btn.classList.add('active');
+
+    const category = btn.dataset.filter;
+
+    photoCards.forEach(card => {
+
+      card.classList.toggle(
+        'hidden',
+        category !== 'all' &&
+        card.dataset.category !== category
+      );
+
+    });
+
+  });
+
+});
+
+
+/* LIGHTBOX */
+
+const lightbox = document.getElementById('lightbox');
+
+const lbImg = document.getElementById('lightboxImg');
+
+const lbCaption = document.getElementById('lightboxCaption');
+
+const lbCount = document.getElementById('lightboxCount');
+
+let current = 0;
+
+
+function visibleCards() {
+
+  return photoCards.filter(card =>
+    !card.classList.contains('hidden')
+  );
+
+}
+
+
+function openAt(index) {
+
+  const cards = visibleCards();
+
+  if (!cards.length) return;
+
+  current = (index + cards.length) % cards.length;
+
+  const card = cards[current];
+
+  const img = card.querySelector('img');
+
+  lbImg.src = img.src;
+
+  lbImg.alt = img.alt;
+
+  lbCaption.textContent =
+    card.dataset.title || img.alt;
+
+  lbCount.textContent =
+    String(current + 1).padStart(2, '0') +
+    ' / ' +
+    String(cards.length).padStart(2, '0');
+
+  lightbox.classList.add('open');
+
+  document.body.style.overflow = 'hidden';
+
+}
+
+
+function closeLightbox() {
+
+  lightbox.classList.remove('open');
+
+  document.body.style.overflow = '';
+
+}
+/* LIGHTBOX BUTTONS */
+
+document
+  .getElementById('closeLightbox')
+  .addEventListener('click', closeLightbox);
+
+
+document
+  .getElementById('nextImage')
+  .addEventListener('click', () => {
+    openAt(current + 1);
+  });
+
+
+document
+  .getElementById('prevImage')
+  .addEventListener('click', () => {
+    openAt(current - 1);
+  });
+
+
+/* CLICK OUTSIDE TO CLOSE */
+
+lightbox.addEventListener('click', event => {
+
+  if (event.target === lightbox) {
+    closeLightbox();
+  }
+
+});
+
+
+/* KEYBOARD INTERACTION */
+
+document.addEventListener('keydown', event => {
+
+  if (!lightbox.classList.contains('open')) return;
+
+  if (event.key === 'Escape') {
+    closeLightbox();
+  }
+
+  if (event.key === 'ArrowRight') {
+    openAt(current + 1);
+  }
+
+  if (event.key === 'ArrowLeft') {
+    openAt(current - 1);
+  }
+
+});
+
+</script>
+
+</body>
+</html>
